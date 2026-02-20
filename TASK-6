@@ -1,0 +1,31 @@
+Task 6 focuses on building a personal portfolio website using Flask, a lightweight Python web framework. The main objective of this task is to create a professional online presence that showcases personal information, 
+skills, and projects in a structured and interactive way. By using tools such as Python, Flask, HTML, and CSS, you will learn how to set up Flask routing, design a basic webpage (index.html), and implement a simple
+contact form. This project serves as a practical introduction to web development concepts, combining backend logic with frontend design to create a real-world mini web application that can be expanded and customized 
+further
+
+CODE:
+%%writefile app.py
+from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "<h1>My Portfolio is Running!</h1>"
+
+if __name__ == "__main__":
+    app.run(port=5000)
+
+
+from pyngrok import ngrok
+import threading
+
+ngrok.set_auth_token("39wNCHBtiev8MMA5ROVivShhMXf_2EEthL7WF5rXmb9GWGYYx")
+
+def run():
+    from app import app
+    app.run(port=5000)
+
+threading.Thread(target=run).start()
+
+public_url = ngrok.connect(5000)
+print("Public URL:", public_url)
